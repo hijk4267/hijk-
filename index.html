@@ -1,0 +1,970 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>斐济7天5晚 - 南太平洋天堂之旅</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanta/0.5.24/vanta.birds.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --ocean-blue: #0F4C75;
+            --coral-orange: #FF6B6B;
+            --sandy-beige: #F7E6C7;
+            --palm-green: #2D5016;
+            --sunset-gold: #F4A261;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+        }
+        
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--ocean-blue), var(--coral-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .vanta-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .coral-pattern {
+            background-image: radial-gradient(circle at 25% 25%, rgba(255, 107, 107, 0.1) 0%, transparent 50%),
+                              radial-gradient(circle at 75% 75%, rgba(15, 76, 117, 0.1) 0%, transparent 50%);
+        }
+        
+        .itinerary-card {
+            transition: all 0.3s ease;
+            transform: perspective(1000px) rotateX(0deg);
+        }
+        
+        .itinerary-card:hover {
+            transform: perspective(1000px) rotateX(5deg) translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        
+        .price-highlight {
+            background: linear-gradient(45deg, var(--coral-orange), var(--sunset-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+        
+        .nav-blur {
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.9);
+        }
+      :root {
+            --ocean-blue: #0F4C75;
+            --coral-orange: #FF6B6B;
+            --sandy-beige: #F7E6C7;
+            --palm-green: #2D5016;
+            --sunset-gold: #F4A261;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+        }
+        
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+        }
+        
+        .day-card {
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        .day-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .timeline-dot {
+            position: relative;
+        }
+        
+        .timeline-dot::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 100%;
+            width: 2px;
+            height: 60px;
+            background: linear-gradient(to bottom, var(--coral-orange), transparent);
+            transform: translateX(-50%);
+        }
+        
+        .timeline-dot.last::before {
+            display: none;
+        }
+        
+        .activity-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            margin: 0 auto 16px;
+        }
+        
+        .nav-blur {
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        .price-highlight {
+            background: linear-gradient(45deg, var(--coral-orange), var(--sunset-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Navigation -->
+  
+
+    <!-- Hero Section -->
+    <section id="overview" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div id="vanta-bg" class="vanta-bg"></div>
+        <div class="absolute inset-0 bg-gradient-to-br from-blue-900/30 via-transparent to-orange-900/30"></div>
+        
+        <div class="relative z-10 text-center text-white px-6 max-w-6xl mx-auto">
+            <div class="floating-element mb-8">
+                <h1 class="hero-title text-6xl md:text-8xl mb-6 leading-tight">
+                    斐济<br>
+                    <span class="text-4xl md:text-6xl font-light">南太平洋天堂</span>
+                </h1>
+            </div>
+            
+            <div class="glass-card rounded-3xl p-8 mb-8 max-w-4xl mx-auto">
+                <div class="grid md:grid-cols-3 gap-8 text-center">
+                    <div>
+                        <div class="text-3xl mb-2">🏝️</div>
+                        <h3 class="text-xl font-semibold mb-2">7天5晚</h3>
+                        <p class="text-gray-300">完美假期时长</p>
+                    </div>
+                    <div>
+                        <div class="text-3xl mb-2">🌊</div>
+                        <h3 class="text-xl font-semibold mb-2">海上酒吧</h3>
+                        <p class="text-gray-300">Cloud 9独特体验</p>
+                    </div>
+                    <div>
+                        <div class="text-3xl mb-2">🦈</div>
+                        <h3 class="text-xl font-semibold mb-2">鲨鱼浮潜</h3>
+                        <p class="text-gray-300">刺激水下冒险</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-8">
+                <div class="text-center">
+                    <div class="price-highlight text-4xl md:text-5xl font-bold mb-2">¥21,300</div>
+                    <p class="text-gray-300">每人起（不含机票）</p>
+                </div>
+                <button class="px-8 py-4 bg-gradient-to-r from-orange-500 to-pink-500 text-white rounded-full text-xl font-semibold hover:shadow-2xl transform hover:scale-105 transition-all duration-300">
+                    开始您的斐济之旅
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlights Section -->
+    <section class="py-20 coral-pattern">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold mb-6" style="color: var(--ocean-blue);">行程亮点</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    精心设计的每一天，带您体验斐济最纯粹的自然美景与独特文化
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="itinerary-card bg-white rounded-2xl p-6 shadow-lg">
+                    <div class="w-full h-48 rounded-xl mb-6 relative overflow-hidden">
+    <!-- 背景图 + 遮罩 -->
+    <img src="https://i.postimg.cc/28tKdPFj/shui-shang-jiu-ba-fu-shi-tu.jpg" class="w-full h-full object-cover">
+    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+    <!-- 图标可保留或删除 -->
+  
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4" style="color: var(--ocean-blue);">Cloud 9 海上酒吧</h3>
+                    <p class="text-gray-600 mb-4">世界上唯一的海上浮动酒吧，在碧蓝大海中央品味鸡尾酒，感受独一无二的海上派对氛围。</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <i class="fas fa-clock mr-2"></i>
+                        <span>第2天体验</span>
+                    </div>
+                </div>
+                
+                <div class="itinerary-card bg-white rounded-2xl p-6 shadow-lg">
+                    <div class="w-full h-48 rounded-xl mb-6 relative overflow-hidden">
+    <!-- 背景图 + 遮罩 -->
+    <img src="https://i.postimg.cc/xdP8BrRz/22.jpg" class="w-full h-full object-cover">
+    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+    <!-- 图标可保留或删除 -->
+         </div>
+                    <h3 class="text-2xl font-bold mb-4" style="color: var(--ocean-blue);">鲨鱼浮潜冒险</h3>
+                    <p class="text-gray-600 mb-4">在垮塔岛与温顺的鲨鱼共舞，体验刺激而安全的水下冒险，近距离观察海洋生物。</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <i class="fas fa-clock mr-2"></i>
+                        <span>第6天体验</span>
+                    </div>
+                </div>
+                
+                <div class="itinerary-card bg-white rounded-2xl p-6 shadow-lg">
+                   <div class="w-full h-48 rounded-xl mb-6 relative overflow-hidden">
+    <!-- 背景图 + 遮罩 -->
+    <img src="https://i.postimg.cc/VkCDqgRQ/hai-tun1.jpg" class="w-full h-full object-cover">
+    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+    <!-- 图标可保留或删除 -->
+    
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4" style="color: var(--ocean-blue);">海豚湾追逐</h3>
+                    <p class="text-gray-600 mb-4">清晨出海追逐野生海豚群，观看它们在晨光中跃出水面的美妙瞬间，与海洋生物亲密接触。</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <i class="fas fa-clock mr-2"></i>
+                        <span>第4天体验</span>
+                    </div>
+                </div>
+                
+                <div class="itinerary-card bg-white rounded-2xl p-6 shadow-lg">
+                    <div class="w-full h-48 rounded-xl mb-6 relative overflow-hidden">
+    <!-- 背景图 + 遮罩 -->
+    <img src="https://i.postimg.cc/268QK7nX/watermark-pzcpzycbzorapafenxtt.png" class="w-full h-full object-cover">
+    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+    <!-- 图标可保留或删除 -->
+   
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4" style="color: var(--ocean-blue);">双体帆船之旅</h3>
+                    <p class="text-gray-600 mb-4">乘坐豪华双体帆船出海，在网兜甲板上晒太阳，享受无人岛的私人沙滩时光。</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <i class="fas fa-clock mr-2"></i>
+                        <span>第3天体验</span>
+                    </div>
+                </div>
+                
+                <div class="itinerary-card bg-white rounded-2xl p-6 shadow-lg">
+                    <div class="w-full h-48 rounded-xl mb-6 relative overflow-hidden">
+    <!-- 背景图 + 遮罩 -->
+    <img src="https://i.postimg.cc/httMwggb/deng-lu-dian.jpg" class="w-full h-full object-cover">
+    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+    <!-- 图标可保留或删除 -->
+   
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4" style="color: var(--ocean-blue);">First Landing 历史之旅</h3>
+                    <p class="text-gray-600 mb-4">探访斐济历史发源地，了解第一批航海者登陆斐济的故事，感受浓厚的历史文化氛围。</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <i class="fas fa-clock mr-2"></i>
+                        <span>第7天体验</span>
+                    </div>
+                </div>
+                
+                <div class="itinerary-card bg-white rounded-2xl p-6 shadow-lg">
+                   <div class="w-full h-48 rounded-xl mb-6 relative overflow-hidden">
+    <!-- 背景图 + 遮罩 -->
+    <img src="https://i.postimg.cc/fb4tdjHg/83654eac51dd83bbfcc26aa41025b23b.jpg" class="w-full h-full object-cover">
+    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+    <!-- 图标可保留或删除 -->
+  
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4" style="color: var(--ocean-blue);">珊瑚海岸探索</h3>
+                    <p class="text-gray-600 mb-4">沿着美丽的珊瑚海岸漫步，欣赏薄荷绿到靛蓝的渐变海水，寻找彩虹光泽的贝壳。</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <i class="fas fa-clock mr-2"></i>
+                        <span>第7天体验</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Itinerary Preview -->
+    <section class="py-20 bg-gradient-to-br from-blue-50 to-cyan-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold mb-6" style="color: var(--ocean-blue);">行程概览</h2>
+                <p class="text-xl text-gray-600">8天7夜，每一天都充满惊喜</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white rounded-xl p-6 shadow-lg text-center">
+                    <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold text-xl mx-auto mb-4">1</div>
+                    <h3 class="font-bold text-lg mb-2">香港 → 斐济</h3>
+                    <p class="text-gray-600 text-sm">踏上南太平洋之旅</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 shadow-lg text-center">
+                    <div class="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center text-white font-bold text-xl mx-auto mb-4">2</div>
+                    <h3 class="font-bold text-lg mb-2">Cloud 9 海上酒吧</h3>
+                    <p class="text-gray-600 text-sm">独一无二的漂浮体验</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 shadow-lg text-center">
+                    <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center text-white font-bold text-xl mx-auto mb-4">3</div>
+                    <h3 class="font-bold text-lg mb-2">双体帆船之旅</h3>
+                    <p class="text-gray-600 text-sm">无人岛私人时光</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 shadow-lg text-center">
+                    <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold text-xl mx-auto mb-4">4</div>
+                    <h3 class="font-bold text-lg mb-2">海豚湾一日游</h3>
+                    <p class="text-gray-600 text-sm">与野生海豚共舞</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 shadow-lg text-center">
+                    <div class="w-12 h-12 bg-pink-500 rounded-full flex items-center justify-center text-white font-bold text-xl mx-auto mb-4">5</div>
+                    <h3 class="font-bold text-lg mb-2">自由活动日</h3>
+                    <p class="text-gray-600 text-sm">您的专属斐济时光</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 shadow-lg text-center">
+                    <div class="w-12 h-12 bg-red-500 rounded-full flex items-center justify-center text-white font-bold text-xl mx-auto mb-4">6</div>
+                    <h3 class="font-bold text-lg mb-2">鲨鱼浮潜冒险</h3>
+                    <p class="text-gray-600 text-sm">刺激的水下体验</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 shadow-lg text-center">
+                    <div class="w-12 h-12 bg-yellow-500 rounded-full flex items-center justify-center text-white font-bold text-xl mx-auto mb-4">7</div>
+                    <h3 class="font-bold text-lg mb-2">珊瑚海岸精华</h3>
+                    <p class="text-gray-600 text-sm">历史与自然的完美结合</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 shadow-lg text-center">
+                    <div class="w-12 h-12 bg-indigo-500 rounded-full flex items-center justify-center text-white font-bold text-xl mx-auto mb-4">8</div>
+                    <h3 class="font-bold text-lg mb-2">斐济 → 香港</h3>
+                    <p class="text-gray-600 text-sm">带着美好回忆返程</p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="itinerary.html" class="inline-flex items-center px-8 py-4 bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-full text-lg font-semibold hover:shadow-2xl transform hover:scale-105 transition-all duration-300">
+                    查看详细行程
+                    <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+            </div>
+        </div>
+      <!-- Navigation -->
+    
+    <!-- Header -->
+    <section class="pt-24 pb-12 bg-gradient-to-br from-blue-900 via-blue-800 to-cyan-800 text-white">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h1 class="hero-title text-5xl md:text-7xl mb-6">详细行程</h1>
+            <p class="text-xl md:text-2xl mb-8 opacity-90">8天7夜 · 每一天都精心安排</p>
+            <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-8">
+                <div class="text-center">
+                    <div class="price-highlight text-3xl md:text-4xl font-bold mb-2">¥21,300</div>
+                    <p class="opacity-80">每人起（不含机票）</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold">7</div>
+                        <div class="text-sm opacity-80">晚住宿</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold">8</div>
+                        <div class="text-sm opacity-80">天行程</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold">6+</div>
+                        <div class="text-sm opacity-80">特色体验</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Itinerary Timeline -->
+    <section id="itinerary" class="py-20">
+        <div class="max-w-6xl mx-auto px-6">
+            <!-- Day 1 -->
+            <div class="day-card rounded-3xl p-8 mb-12 shadow-lg">
+                <div class="grid md:grid-cols-12 gap-8 items-center">
+                    <div class="md:col-span-2 text-center">
+                        <div class="timeline-dot">
+                            <div class="activity-icon bg-gradient-to-br from-blue-500 to-blue-600">
+                                ✈️
+                            </div>
+                            <div class="text-2xl font-bold" style="color: var(--ocean-blue);">Day 1</div>
+                            <div class="text-sm text-gray-500">出发日</div>
+                        </div>
+                    </div>
+                    <div class="md:col-span-10">
+                        <h3 class="text-3xl font-bold mb-4" style="color: var(--ocean-blue);">香港 → 斐济</h3>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-semibold mb-2 flex items-center">
+                                    <i class="fas fa-plane mr-2 text-blue-500"></i>
+                                    航班信息
+                                </h4>
+                                <p class="text-gray-600 mb-2">斐济航空 FJ392</p>
+                                <p class="text-gray-600 mb-4">香港国际机场 → 斐济楠迪国际机场</p>
+                                <p class="text-sm text-gray-500">16:15 - 06:25+1 (飞行时间约10小时)</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-2 flex items-center">
+                                    <i class="fas fa-info-circle mr-2 text-green-500"></i>
+                                    温馨提示
+                                </h4>
+                                <p class="text-gray-600 text-sm">
+                                    斐济为免签证国家，请准备好护照和返程机票电子行程单。
+                                    飞机上可提前向机组人员索取入境卡填写。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 2 -->
+            <div class="day-card rounded-3xl p-8 mb-12 shadow-lg">
+                <div class="grid md:grid-cols-12 gap-8 items-center">
+                    <div class="md:col-span-2 text-center">
+                        <div class="timeline-dot">
+                            <div class="activity-icon bg-gradient-to-br from-cyan-500 to-blue-600">
+                                🏝️
+                            </div>
+                            <div class="text-2xl font-bold" style="color: var(--ocean-blue);">Day 2</div>
+                            <div class="text-sm text-gray-500">抵达日</div>
+                        </div>
+                    </div>
+                    <div class="md:col-span-10">
+                        <h3 class="text-3xl font-bold mb-4" style="color: var(--ocean-blue);">抵达斐济 · Cloud 9 海上酒吧</h3>
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div>
+                                <h4 class="font-semibold mb-2 flex items-center">
+                                    <i class="fas fa-clock mr-2 text-blue-500"></i>
+                                    时间安排
+                                </h4>
+                                <p class="text-gray-600 text-sm">06:25 抵达楠迪国际机场</p>
+                                <p class="text-gray-600 text-sm">09:00 乘船前往Cloud 9</p>
+                                <p class="text-gray-600 text-sm">全天海上酒吧体验</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-2 flex items-center">
+                                    <i class="fas fa-cocktail mr-2 text-orange-500"></i>
+                                    特色体验
+                                </h4>
+                                <p class="text-gray-600 text-sm">世界上唯一的海上浮动酒吧</p>
+                                <p class="text-gray-600 text-sm">在碧蓝大海中央品味鸡尾酒</p>
+                                <p class="text-gray-600 text-sm">感受独特的海上派对氛围</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-2 flex items-center">
+                                    <i class="fas fa-bed mr-2 text-purple-500"></i>
+                                    住宿餐饮
+                                </h4>
+                                <p class="text-gray-600 text-sm">入住：希尔顿酒店或同级</p>
+                                <p class="text-gray-600 text-sm">晚餐：云顶餐厅推荐</p>
+                                <p class="text-gray-600 text-sm">Cloud 9特色鸡尾酒</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 3 -->
+            <div class="day-card rounded-3xl p-8 mb-12 shadow-lg">
+                <div class="grid md:grid-cols-12 gap-8 items-center">
+                    <div class="md:col-span-2 text-center">
+                        <div class="timeline-dot">
+                            <div class="activity-icon bg-gradient-to-br from-green-500 to-teal-600">
+                                ⛵
+                            </div>
+                            <div class="text-2xl font-bold" style="color: var(--ocean-blue);">Day 3</div>
+                            <div class="text-sm text-gray-500">航海日</div>
+                        </div>
+                    </div>
+                    <div class="md:col-span-10">
+                        <h3 class="text-3xl font-bold mb-4" style="color: var(--ocean-blue);">沙巴双体帆船一日游</h3>
+                        <div class="bg-gradient-to-r from-green-50 to-teal-50 rounded-xl p-6 mb-4">
+                            <h4 class="font-semibold mb-3 flex items-center">
+                                <i class="fas fa-ship mr-2 text-green-600"></i>
+                                行程时间轴
+                            </h4>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <p class="text-gray-700 font-medium">09:45</p>
+                                    <p class="text-gray-600 text-sm">搭乘494号固定班次船出发</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-700 font-medium">17:00</p>
+                                    <p class="text-gray-600 text-sm">准时返航回到港口</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-semibold mb-3 flex items-center">
+                                    <i class="fas fa-list mr-2 text-blue-500"></i>
+                                    行程安排
+                                </h4>
+                                <ul class="space-y-2 text-gray-600 text-sm">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mr-2 mt-1 text-xs"></i>
+                                        躺在网兜甲板上享受海浪轻晃
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mr-2 mt-1 text-xs"></i>
+                                        观看海鸥追着船尾跑的有趣场景
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mr-2 mt-1 text-xs"></i>
+                                        船长现场烤制新鲜龙虾
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mr-2 mt-1 text-xs"></i>
+                                        无人岛浅滩白沙滩漫步
+                                    </li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-3 flex items-center">
+                                    <i class="fas fa-star mr-2 text-yellow-500"></i>
+                                    行程亮点
+                                </h4>
+                                <p class="text-gray-600 text-sm mb-2">
+                                    <strong>固定班次的安心感：</strong>不用担心错过船只，轻松规划时间
+                                </p>
+                                <p class="text-gray-600 text-sm mb-2">
+                                    <strong>双体帆船体验：</strong>在网兜甲板上感受"随浪摇摆"的松弛感
+                                </p>
+                                <p class="text-gray-600 text-sm">
+                                    <strong>无人岛时光：</strong>享受私人的沙滩时刻，远离人群
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 4 -->
+            <div class="day-card rounded-3xl p-8 mb-12 shadow-lg">
+                <div class="grid md:grid-cols-12 gap-8 items-center">
+                    <div class="md:col-span-2 text-center">
+                        <div class="timeline-dot">
+                            <div class="activity-icon bg-gradient-to-br from-blue-500 to-purple-600">
+                                🐬
+                            </div>
+                            <div class="text-2xl font-bold" style="color: var(--ocean-blue);">Day 4</div>
+                            <div class="text-sm text-gray-500">海豚日</div>
+                        </div>
+                    </div>
+                    <div class="md:col-span-10">
+                        <h3 class="text-3xl font-bold mb-4" style="color: var(--ocean-blue);">海豚湾一日游</h3>
+                        <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl p-6 mb-4">
+                            <h4 class="font-semibold mb-3 flex items-center">
+                                <i class="fas fa-sun mr-2 text-yellow-500"></i>
+                                清晨追豚之旅
+                            </h4>
+                            <p class="text-gray-700 mb-3">
+                                06:00 从酒店出发，乘快艇驶向海豚湾，全天沉浸式追豚+浮潜，与朝阳一同"出海"。
+                            </p>
+                            <p class="text-gray-600 text-sm">
+                                早起的困倦，会被第一只跃出海面的海豚冲散——银灰色的身影划破晨雾，带着弧线扎进水里，仿佛在和你玩捉迷藏。
+                            </p>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-semibold mb-3 flex items-center">
+                                    <i class="fas fa-eye mr-2 text-blue-500"></i>
+                                    观赏体验
+                                </h4>
+                                <ul class="space-y-2 text-gray-600 text-sm">
+                                    <li>• 观看海豚群"破浪前行"的壮观场面</li>
+                                    <li>• 船舷边的欢呼声惊飞海鸟</li>
+                                    <li>• 晨光中的浮潜体验</li>
+                                    <li>• 珊瑚丛中的彩色热带鱼</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-3 flex items-center">
+                                    <i class="fas fa-utensils mr-2 text-orange-500"></i>
+                                    船上用餐
+                                </h4>
+                                <p class="text-gray-600 text-sm">
+                                    中午在船上享用简餐，面包蘸着海水的咸香，竟格外开胃。
+                                    傍晚返程时，夕阳把每个人的剪影都镀成了金红色。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 5 -->
+            <div class="day-card rounded-3xl p-8 mb-12 shadow-lg">
+                <div class="grid md:grid-cols-12 gap-8 items-center">
+                    <div class="md:col-span-2 text-center">
+                        <div class="timeline-dot">
+                            <div class="activity-icon bg-gradient-to-br from-pink-500 to-purple-600">
+                                🏖️
+                            </div>
+                            <div class="text-2xl font-bold" style="color: var(--ocean-blue);">Day 5</div>
+                            <div class="text-sm text-gray-500">自由日</div>
+                        </div>
+                    </div>
+                    <div class="md:col-span-10">
+                        <h3 class="text-3xl font-bold mb-4" style="color: var(--ocean-blue);">把时间还给自己——斐济的"自由人"</h3>
+                        <div class="bg-gradient-to-r from-pink-50 to-purple-50 rounded-xl p-6 mb-4">
+                            <h4 class="font-semibold mb-3 flex items-center">
+                                <i class="fas fa-clock mr-2 text-pink-500"></i>
+                                时间安排
+                            </h4>
+                            <p class="text-gray-700">
+                                全天无闹钟，从自然醒开始。今天，您是斐济的"自由人"。
+                            </p>
+                        </div>
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div class="text-center p-4 bg-white rounded-xl">
+                                <div class="text-3xl mb-3">😴</div>
+                                <h4 class="font-semibold mb-2">想懒？</h4>
+                                <p class="text-gray-600 text-sm">
+                                    在酒店泳池边瘫到中午，点份斐济果冰沙，看服务生踩着沙滩鞋慢悠悠送过来
+                                </p>
+                            </div>
+                            <div class="text-center p-4 bg-white rounded-xl">
+                                <div class="text-3xl mb-3">🏍️</div>
+                                <h4 class="font-semibold mb-2">想野？</h4>
+                                <p class="text-gray-600 text-sm">
+                                    租辆电动车去Sigatoka小镇，市集上的手编草裙带着椰叶香
+                                </p>
+                            </div>
+                            <div class="text-center p-4 bg-white rounded-xl">
+                                <div class="text-3xl mb-3">🧘</div>
+                                <h4 class="font-semibold mb-2">想静？</h4>
+                                <p class="text-gray-600 text-sm">
+                                    找片没人的沙滩，把自己埋进沙里，听浪声从"咚咚"变成"沙沙"
+                                </p>
+                            </div>
+                        </div>
+                        <div class="mt-6 p-4 bg-yellow-50 rounded-xl">
+                            <h4 class="font-semibold mb-2 flex items-center">
+                                <i class="fas fa-lightbulb mr-2 text-yellow-500"></i>
+                                惊喜发现
+                            </h4>
+                            <p class="text-gray-700 text-sm">
+                                没有计划的日子，反而藏着最多惊喜——或许是偶然撞见的一场海边婚礼，
+                                或许是捡到一枚带彩虹光泽的贝壳。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 6 -->
+            <div class="day-card rounded-3xl p-8 mb-12 shadow-lg">
+                <div class="grid md:grid-cols-12 gap-8 items-center">
+                    <div class="md:col-span-2 text-center">
+                        <div class="timeline-dot">
+                            <div class="activity-icon bg-gradient-to-br from-red-500 to-orange-600">
+                                🦈
+                            </div>
+                            <div class="text-2xl font-bold" style="color: var(--ocean-blue);">Day 6</div>
+                            <div class="text-sm text-gray-500">冒险日</div>
+                        </div>
+                    </div>
+                    <div class="md:col-span-10">
+                        <h3 class="text-3xl font-bold mb-4" style="color: var(--ocean-blue);">垮塔岛鲨鱼浮潜一日游</h3>
+                        <div class="bg-gradient-to-r from-red-50 to-orange-50 rounded-xl p-6 mb-4">
+                            <h4 class="font-semibold mb-3 flex items-center">
+                                <i class="fas fa-ship mr-2 text-red-500"></i>
+                                详细时间安排
+                            </h4>
+                            <div class="grid md:grid-cols-2 gap-4 text-sm">
+                                <div>
+                                    <p class="font-medium text-gray-700">08:00</p>
+                                    <p class="text-gray-600">丹娜努码头办理手续</p>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-700">08:45</p>
+                                    <p class="text-gray-600">乘坐Yasawa Flyer出发</p>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-700">10:30</p>
+                                    <p class="text-gray-600">抵达夸塔岛</p>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-700">11:00</p>
+                                    <p class="text-gray-600">鲨鱼浮潜体验</p>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-700">12:00-14:00</p>
+                                    <p class="text-gray-600">自助午餐时间</p>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-700">15:45</p>
+                                    <p class="text-gray-600">乘船返回</p>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-700">17:45</p>
+                                    <p class="text-gray-600">抵达丹娜拉港</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-semibold mb-3 flex items-center">
+                                    <i class="fas fa-fish mr-2 text-blue-500"></i>
+                                    鲨鱼浮潜体验
+                                </h4>
+                                <p class="text-gray-600 text-sm mb-3">
+                                    垮塔岛是鲨鱼潜水的绝佳选择，海水清澈，鱼类丰富，
+                                    甚至有机会见到小鲨鱼。
+                                </p>
+                                <p class="text-gray-600 text-sm">
+                                    <strong>安全提示：</strong>这里的鲨鱼温顺友好，在专业教练指导下进行浮潜体验。
+                                </p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-3 flex items-center">
+                                    <i class="fas fa-utensils mr-2 text-orange-500"></i>
+                                    岛上设施
+                                </h4>
+                                <ul class="space-y-1 text-gray-600 text-sm">
+                                    <li>• 免费自助午餐</li>
+                                    <li>• 冰水供应</li>
+                                    <li>• 珊瑚礁潜水</li>
+                                    <li>• 传统编织课程</li>
+                                    <li>• 乡村参观</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 7 -->
+            <div class="day-card rounded-3xl p-8 mb-12 shadow-lg">
+                <div class="grid md:grid-cols-12 gap-8 items-center">
+                    <div class="md:col-span-2 text-center">
+                        <div class="timeline-dot">
+                            <div class="activity-icon bg-gradient-to-br from-yellow-500 to-orange-600">
+                                🏛️
+                            </div>
+                            <div class="text-2xl font-bold" style="color: var(--ocean-blue);">Day 7</div>
+                            <div class="text-sm text-gray-500">告别日</div>
+                        </div>
+                    </div>
+                    <div class="md:col-span-10">
+                        <h3 class="text-3xl font-bold mb-4" style="color: var(--ocean-blue);">珊瑚海岸 + First Landing精华游</h3>
+                        <div class="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-xl p-6 mb-4">
+                            <h4 class="font-semibold mb-3 flex items-center">
+                                <i class="fas fa-clock mr-2 text-yellow-500"></i>
+                                最后的美好时光
+                            </h4>
+                            <p class="text-gray-700 mb-3">
+                                11:00出发，把最后一帧美好，封进珊瑚与时光里
+                            </p>
+                            <div class="grid md:grid-cols-2 gap-4 text-sm">
+                                <div>
+                                    <p class="font-medium text-gray-700">11:00</p>
+                                    <p class="text-gray-600">准时启程，奔赴珊瑚海岸</p>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-700">18:00</p>
+                                    <p class="text-gray-600">抵达中餐馆，享用告别晚餐</p>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-700">19:30</p>
+                                    <p class="text-gray-600">前往机场</p>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-700">23:30</p>
+                                    <p class="text-gray-600">乘坐FJ393航班返程</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-semibold mb-3 flex items-center">
+                                    <i class="fas fa-mountain mr-2 text-green-500"></i>
+                                    珊瑚海岸美景
+                                </h4>
+                                <p class="text-gray-600 text-sm mb-3">
+                                    沿途的珊瑚海岸像被上帝泼了颜料——近岸是薄荷绿，
+                                    远海是靛蓝，凤凰木的红花坠在枝头，像点燃了一路的火。
+                                </p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-3 flex items-center">
+                                    <i class="fas fa-anchor mr-2 text-blue-500"></i>
+                                    First Landing历史
+                                </h4>
+                                <p class="text-gray-600 text-sm">
+                                    在First Landing登陆点，踩着百年前航海者踏过的礁石，
+                                    听向导讲"第一批人登陆斐济"的故事。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 8 -->
+            <div class="day-card rounded-3xl p-8 mb-12 shadow-lg">
+                <div class="grid md:grid-cols-12 gap-8 items-center">
+                    <div class="md:col-span-2 text-center">
+                        <div class="timeline-dot last">
+                            <div class="activity-icon bg-gradient-to-br from-blue-500 to-purple-600">
+                                🏠
+                            </div>
+                            <div class="text-2xl font-bold" style="color: var(--ocean-blue);">Day 8</div>
+                            <div class="text-sm text-gray-500">返程日</div>
+                        </div>
+                    </div>
+                    <div class="md:col-span-10">
+                        <h3 class="text-3xl font-bold mb-4" style="color: var(--ocean-blue);">抵达香港 · 美好回忆</h3>
+                        <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl p-6">
+                            <h4 class="font-semibold mb-3 flex items-center">
+                                <i class="fas fa-heart mr-2 text-red-500"></i>
+                                旅程结束
+                            </h4>
+                            <p class="text-gray-700 mb-3">
+                                06:00 抵达香港国际机场，结束愉快的斐济之旅
+                            </p>
+                            <p class="text-gray-600 text-sm">
+                                这趟8天斐济之旅，时间像被海揉成了柔软的棉线——
+                                9点的船、6点的晨光、11点的启程……每个节点都系着一个故事，
+                                而斐济航空的往返航程，是串起这些故事的绳，
+                                一头连着出发时的期待，一头拴着归来时，发梢未散的海风。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-20 bg-gradient-to-br from-blue-900 to-cyan-900 text-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold mb-6">准备开始您的斐济之旅吗？</h2>
+            <p class="text-xl mb-8 opacity-90">
+                8天7夜的南太平洋天堂之旅，每一天都充满惊喜与美好回忆
+            </p>
+            <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-8 mb-8">
+                <div class="text-center">
+                    <div class="text-3xl font-bold mb-2">¥21,300</div>
+                    <p class="opacity-80">每人起（不含机票）</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold mb-2">7天5夜</div>
+                    <p class="opacity-80">完美假期</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold mb-2">6+</div>
+                    <p class="opacity-80">特色体验</p>
+                </div>
+            </div>
+            <button class="px-12 py-4 bg-gradient-to-r from-orange-500 to-pink-500 text-white rounded-full text-xl font-semibold hover:shadow-2xl transform hover:scale-105 transition-all duration-300">
+                立即预订您的斐济之旅
+            </button>
+        </div>
+    </section>
+
+   
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+   
+    </script>
+    </footer>
+
+    <script>
+        // Initialize Vanta.js background
+        VANTA.BIRDS({
+            el: "#vanta-bg",
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 1.00,
+            backgroundColor: 0x1a2980,
+            color1: 0x26d0ce,
+            color2: 0x1a2980,
+            birdSize: 1.20,
+            wingSpan: 25.00,
+            speedLimit: 3.00,
+            separation: 20.00,
+            alignment: 20.00,
+            cohesion: 20.00,
+            quantity: 3.00
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add scroll effect to navigation
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('shadow-lg');
+            } else {
+                nav.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+</body>
+</html>
